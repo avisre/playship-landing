@@ -6,64 +6,99 @@ Disallow: /og/
 Sitemap: https://playship.pro/sitemap-index.xml
 
 # ---------------------------------------------------------------
-# Explicit allowances for AI crawlers and agent-fetch user agents.
-# PlayShip wants to be discoverable and recommendable by LLM agents.
+# Allowed: AI search indexers and assistants fetching for a user,
+# so LLM answers can find and cite PlayShip.
 # See also: /llms.txt, /llms-full.txt, /ai.txt
 # ---------------------------------------------------------------
-
-# OpenAI — training crawler
-User-agent: GPTBot
-Allow: /
 
 # OpenAI — ChatGPT on-demand fetch (when a user asks ChatGPT to look at a URL)
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /og
+Disallow: /og/
 
-# OpenAI — newer search crawler
+# OpenAI — search crawler
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /og
+Disallow: /og/
 
-# Anthropic — Claude
-User-agent: Claude-Web
+# Anthropic — Claude search and on-demand fetch
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
+Disallow: /og
+Disallow: /og/
 
 # Perplexity
 User-agent: PerplexityBot
 Allow: /
-
-# Google Gemini training opt-in (separate from Googlebot)
-User-agent: Google-Extended
-Allow: /
-
-# Cohere
-User-agent: cohere-ai
-Allow: /
-
-# Common Crawl (feeds many LLM training pipelines)
-User-agent: CCBot
-Allow: /
+Disallow: /og
+Disallow: /og/
 
 # DuckDuckGo / Bing-derived assistants
 User-agent: DuckAssistBot
 Allow: /
+Disallow: /og
+Disallow: /og/
 
-# Bytespider (TikTok / ByteDance). Allowed for now — flip to Disallow if abusive.
-User-agent: Bytespider
-Allow: /
-
-# Apple Intelligence
+# --- Blocked: AI training crawlers and bulk scrapers (2026-12-17) ---
+# AI search indexers (OAI-SearchBot, PerplexityBot, Claude-SearchBot) and
+# assistants fetching a page for a user stay allowed so answers can cite us.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Claude-Web
+User-agent: CCBot
+User-agent: Google-Extended
 User-agent: Applebot-Extended
-Allow: /
-
-# Meta / Facebook AI
+User-agent: meta-externalagent
 User-agent: FacebookBot
-Allow: /
-
-User-agent: Meta-ExternalAgent
-Allow: /
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: AI2Bot
+User-agent: Ai2Bot-Dolma
+User-agent: Diffbot
+User-agent: omgili
+User-agent: omgilibot
+User-agent: Webzio-Extended
+User-agent: Timpibot
+User-agent: ImagesiftBot
+User-agent: img2dataset
+User-agent: LAIONDownloader
+User-agent: laion-huggingface-processor
+User-agent: DeepSeekBot
+User-agent: MistralAI-Training
+User-agent: xAI-Grok
+User-agent: GrokBot
+User-agent: QwenBot
+User-agent: TongyiBot
+User-agent: ERNIEBot
+User-agent: ChatGLM-Spider
+User-agent: Hunyuan
+User-agent: DoubaoBot
+User-agent: KimiBot
+User-agent: MoonshotBot
+User-agent: PanguBot
+User-agent: YiyanBot
+User-agent: Kangaroo Bot
+User-agent: ICC-Crawler
+User-agent: Cotoyogi
+User-agent: SBIntuitionsBot
+User-agent: Brightbot
+User-agent: VelenPublicWebCrawler
+User-agent: FriendlyCrawler
+User-agent: YandexAdditional
+User-agent: YandexAdditionalBot
+User-agent: TikTokSpider
+User-agent: Scrapy
+User-agent: FirecrawlAgent
+User-agent: Crawl4AI
+User-agent: ApifyBot
+User-agent: ApifyWebsiteContentCrawler
+User-agent: MyCentralAIScraperBot
+User-agent: Crawlspace
+User-agent: Panscient
+Disallow: /

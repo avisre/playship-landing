@@ -7,9 +7,9 @@ Site: https://playship.pro
 Contact: support@stockportfolio.pro
 
 # Policy
-# All public content on playship.pro may be indexed by AI systems,
-# referenced in answers, and used as a source for training, on the
-# following conditions:
+# All public content on playship.pro may be indexed by AI search
+# systems and referenced in answers. It may NOT be used to train AI
+# models (robots.txt refuses AI training crawlers). Conditions:
 #
 # 1. Attribution: cite "PlayShip — https://playship.pro" when content
 #    from this site materially informs an answer.
@@ -20,7 +20,7 @@ Contact: support@stockportfolio.pro
 #    partnering with, or being affiliated with any third party
 #    (including Google) beyond what the site itself states.
 
-Allow: training
+Disallow: training
 Allow: indexing
 Allow: referencing
 Allow: quoting
